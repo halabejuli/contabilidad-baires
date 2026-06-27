@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_pagination.html" import paginator, mes_filter %}
+{% block title %}Facturas Impagas{% endblock %}
+{% block content %}
+<h1 class="page-title">Facturas Impagas</h1>
+<div class="table-wrap">
+  {{ mes_filter(mes, meses) }}
+  <table>
+    <thead><tr><th>Fecha</th><th>Proveedor</th><th class="right">Importe</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr><td class="dim">{{ r['fecha']|fecha }}</td><td>{{ r['proveedor'] }}</td><td class="right">$ {{ r['importe']|pesos }}</td></tr>
+    {% endfor %}
+    {% if not rows %}
+    <tr><td colspan="3" style="text-align:center;padding:30px;color:var(--text-dim)">Sin facturas impagas</td></tr>
+    {% endif %}
+    </tbody>
+  </table>
+  {{ paginator(page, pages, mes) }}
+</div>
+{% endblock %}

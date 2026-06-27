@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_pagination.html" import paginator, mes_filter %}
+{% block title %}Tarjetas{% endblock %}
+{% block content %}
+<h1 class="page-title">Tarjetas</h1>
+<div class="table-wrap">
+  {{ mes_filter(mes, meses) }}
+  <table>
+    <thead><tr><th>Fecha Vta.</th><th>Tipo</th><th>Cupón</th><th>Lote</th><th class="right">Cuotas</th><th class="right">Importe</th><th>Acred.</th><th>Fecha Acr.</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td class="dim">{{ r['fecha_vta']|fecha }}</td>
+      <td>{{ r['tipo'] }}</td>
+      <td class="dim">{{ r['cupon']|int }}</td>
+      <td class="dim">{{ r['lote']|int }}</td>
+      <td class="right">{{ r['cuotas']|int }}</td>
+      <td class="right">$ {{ r['importe']|pesos }}</td>
+      <td>{% if r['acreditado'] %}✓{% endif %}</td>
+      <td class="dim">{{ r['fecha_acr']|fecha }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {{ paginator(page, pages, mes) }}
+</div>
+{% endblock %}

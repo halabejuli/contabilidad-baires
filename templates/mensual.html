@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_resumen.html" import resumen_blocks %}
+{% block title %}Resumen Mensual{% endblock %}
+{% block content %}
+<h1 class="page-title">Resumen Mensual — {{ meses[mes] }} 2026</h1>
+
+<div class="table-wrap" style="margin-bottom:24px">
+  <div class="table-toolbar">
+    <label>Mes:</label>
+    <select id="mes-filter">
+      {% for i in range(1, 13) %}
+      <option value="{{ i }}" {% if i == mes %}selected{% endif %}>{{ meses[i] }}</option>
+      {% endfor %}
+    </select>
+    <span class="total-label">Promedio diario: $ {{ pos.get('promedio_diario', 0)|pesos }} · {{ pos.get('dias_venta', 0)|int }} días</span>
+  </div>
+</div>
+
+{{ resumen_blocks(data) }}
+
+{% if dias %}
+<div class="chart-wrap">
+  <h3>Ventas Diarias — {{ meses[mes] }}</h3>
+  <div class="chart-bars">
+    {% set max_val = dias|map(attribute='monto')|max %}
+    {% for d in dias %}
+    {% if d['monto'] > 0 %}
+    <div class="chart-bar">
+      <div class="bar-value">{{ (d['monto'] / 1000)|int }}k</div>
+      <div class="bar" style="height: {{ (d['monto'] / max_val * 100)|int if max_val else 0 }}%"></div>
+      <div class="bar-label">{{ d['dia'] }}</div>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

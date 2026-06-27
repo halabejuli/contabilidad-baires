@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "_resumen.html" import resumen_blocks %}
+{% block title %}Parte Diario{% endblock %}
+{% block content %}
+<h1 class="page-title">Parte Diario — {{ fecha|fecha }}</h1>
+{{ resumen_blocks(data) }}
+{% endblock %}

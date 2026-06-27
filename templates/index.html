@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Posición Consolidada{% endblock %}
+{% block content %}
+<h1 class="page-title">Posición Consolidada</h1>
+
+<div class="cards">
+  <div class="card">
+    <div class="card-label">Saldo Caja</div>
+    <div class="card-value gold">$ {{ pos.get('saldo_caja', 0)|pesos }}</div>
+    <div class="card-sub">Disponible: $ {{ pos.get('saldo_caja_disponible', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Saldo Banco</div>
+    <div class="card-value {% if pos.get('saldo_banco', 0) < 0 %}negative{% else %}gold{% endif %}">$ {{ pos.get('saldo_banco', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Saldo Ahorro</div>
+    <div class="card-value gold">$ {{ pos.get('saldo_ahorro', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Venta Total</div>
+    <div class="card-value positive">$ {{ pos.get('venta_total', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Venta Efectivo</div>
+    <div class="card-value">$ {{ pos.get('efectivo', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Venta Tarjeta</div>
+    <div class="card-value">$ {{ pos.get('tarjeta', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Venta Mercado Pago</div>
+    <div class="card-value">$ {{ pos.get('mp', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Venta Transferencia</div>
+    <div class="card-value">$ {{ pos.get('transf', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Total Gastos</div>
+    <div class="card-value negative">$ {{ pos.get('total_gastos', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Total Compras {{ meses[pos.get('mes_actual', 6)|int] }}</div>
+    <div class="card-value">$ {{ pos.get('total_compras_mes', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Total Pagos {{ meses[pos.get('mes_actual', 6)|int] }}</div>
+    <div class="card-value">$ {{ pos.get('total_pagos_mes', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Tarjetas a Acreditar</div>
+    <div class="card-value">$ {{ pos.get('tarjetas_acreditar', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Saldo MP</div>
+    <div class="card-value">$ {{ pos.get('saldo_mp', 0)|pesos }}</div>
+    <div class="card-sub">MP 2: $ {{ pos.get('saldo_mp2', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Sobrante/Faltante Banco</div>
+    <div class="card-value {% if pos.get('sobrante_faltante_banco', 0) < 0 %}negative{% else %}positive{% endif %}">$ {{ pos.get('sobrante_faltante_banco', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">SIRCREB {{ meses[pos.get('mes_actual', 6)|int] }}</div>
+    <div class="card-value">$ {{ pos.get('sircreb_mes', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Reservado</div>
+    <div class="card-value gold">$ {{ pos.get('reservado', 0)|pesos }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Promedio Diario</div>
+    <div class="card-value">$ {{ pos.get('promedio_diario', 0)|pesos }}</div>
+    <div class="card-sub">{{ pos.get('dias_venta', 0)|int }} días de venta</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Cheques Librados {{ meses[pos.get('mes_actual', 6)|int] }}</div>
+    <div class="card-value">$ {{ pos.get('cheques_librados_mes', 0)|pesos }}</div>
+  </div>
+</div>
+{% endblock %}

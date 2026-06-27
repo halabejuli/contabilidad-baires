@@ -1,0 +1,70 @@
+{% macro resumen_blocks(data) %}
+<div class="resumen-grid">
+  <div class="resumen-block">
+    <h3>Ventas</h3>
+    <div class="resumen-row total"><span class="label">Total Ventas</span><span class="value">$ {{ data.get('total_ventas', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Efectivo</span><span class="value">$ {{ data.get('venta_efectivo', {}).get('valor', 0)|pesos }} <span class="pct">{{ "%.1f"|format(data.get('venta_efectivo', {}).get('pct', 0) or 0) }}%</span></span></div>
+    <div class="resumen-row"><span class="label">Tarjeta</span><span class="value">$ {{ data.get('venta_tarjeta', {}).get('valor', 0)|pesos }} <span class="pct">{{ "%.1f"|format(data.get('venta_tarjeta', {}).get('pct', 0) or 0) }}%</span></span></div>
+    <div class="resumen-row"><span class="label">Mercado Pago</span><span class="value">$ {{ data.get('venta_mp', {}).get('valor', 0)|pesos }} <span class="pct">{{ "%.1f"|format(data.get('venta_mp', {}).get('pct', 0) or 0) }}%</span></span></div>
+    <div class="resumen-row"><span class="label">Transferencia</span><span class="value">$ {{ data.get('venta_transferencia', {}).get('valor', 0)|pesos }} <span class="pct">{{ "%.1f"|format(data.get('venta_transferencia', {}).get('pct', 0) or 0) }}%</span></span></div>
+  </div>
+
+  <div class="resumen-block">
+    <h3>Gastos</h3>
+    <div class="resumen-row total"><span class="label">Total Gastos</span><span class="value">$ {{ data.get('total_gastos', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Gastos</span><span class="value">$ {{ data.get('gastos', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Cheques cubiertos</span><span class="value">$ {{ data.get('cheques_cubiertos_g', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Impuesto al cheque</span><span class="value">$ {{ data.get('impuesto_cheque', {}).get('valor', 0)|pesos }}</span></div>
+    {% if data.get('cheques_librados') %}
+    <div class="resumen-row"><span class="label">Cheques librados</span><span class="value">$ {{ data.get('cheques_librados', {}).get('valor', 0)|pesos }}</span></div>
+    {% endif %}
+  </div>
+
+  <div class="resumen-block">
+    <h3>Pagos</h3>
+    <div class="resumen-row total"><span class="label">Total Pagos</span><span class="value">$ {{ data.get('total_pagos', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Pagos Efectivo</span><span class="value">$ {{ data.get('pagos_efectivo', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Cheques cubiertos</span><span class="value">$ {{ data.get('cheques_cubiertos_p', {}).get('valor', 0)|pesos }}</span></div>
+  </div>
+
+  <div class="resumen-block">
+    <h3>Ahorro</h3>
+    <div class="resumen-row total"><span class="label">Saldo Ahorro</span><span class="value">$ {{ data.get('saldo_ahorro', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Entradas</span><span class="value">$ {{ data.get('ahorro_entradas', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Salidas</span><span class="value">$ {{ data.get('ahorro_salidas', {}).get('valor', 0)|pesos }}</span></div>
+  </div>
+
+  <div class="resumen-block">
+    <h3>Banco</h3>
+    <div class="resumen-row total"><span class="label">Saldo Banco</span><span class="value">$ {{ data.get('saldo_banco', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Entradas</span><span class="value">$ {{ data.get('banco_entradas', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Salidas</span><span class="value">$ {{ data.get('banco_salidas', {}).get('valor', 0)|pesos }}</span></div>
+  </div>
+
+  <div class="resumen-block">
+    <h3>Caja</h3>
+    <div class="resumen-row total"><span class="label">Saldo Caja</span><span class="value">$ {{ data.get('saldo_caja', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Entradas</span><span class="value">$ {{ data.get('caja_entradas', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Salidas</span><span class="value">$ {{ data.get('caja_salidas', {}).get('valor', 0)|pesos }}</span></div>
+  </div>
+
+  <div class="resumen-block">
+    <h3>Tarjetas</h3>
+    <div class="resumen-row total"><span class="label">Diferencia</span><span class="value">$ {{ data.get('dif_tarjetas', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">A acreditar</span><span class="value">$ {{ data.get('tarj_a_acreditar', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Acreditados</span><span class="value">$ {{ data.get('tarj_acreditados', {}).get('valor', 0)|pesos }}</span></div>
+  </div>
+
+  <div class="resumen-block">
+    <h3>Mercado Pago</h3>
+    <div class="resumen-row total"><span class="label">Diferencia</span><span class="value">$ {{ data.get('dif_mp', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Entradas</span><span class="value">$ {{ data.get('mp_entradas', {}).get('valor', 0)|pesos }}</span></div>
+    <div class="resumen-row"><span class="label">Salidas</span><span class="value">$ {{ data.get('mp_salidas', {}).get('valor', 0)|pesos }}</span></div>
+  </div>
+
+  <div class="resumen-block">
+    <h3>Compras</h3>
+    <div class="resumen-row total"><span class="label">Total Compras</span><span class="value">$ {{ data.get('total_compras', {}).get('valor', 0)|pesos }}</span></div>
+  </div>
+</div>
+{% endmacro %}

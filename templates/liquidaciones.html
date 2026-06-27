@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_pagination.html" import paginator, mes_filter %}
+{% block title %}Liquidaciones{% endblock %}
+{% block content %}
+<h1 class="page-title">Liquidaciones</h1>
+<div class="table-wrap">
+  {{ mes_filter(mes, meses) }}
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Fecha Acr.</th><th>Tipo</th><th>Cupón</th><th>Liq.</th><th class="right">Cuotas</th><th class="right">Importe</th><th class="right">Arancel</th><th class="right">Dto.Fin.</th><th class="right">IVA Ar.</th><th class="right">IB</th><th class="right">Tot.Tarjeta</th><th class="right">Tot.Liquid.</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td class="dim">{{ r['fecha_acr']|fecha }}</td>
+      <td>{{ r['tipo'] }}</td>
+      <td class="dim">{{ r['cupon']|int }}</td>
+      <td class="dim">{{ r['liquidacion']|int }}</td>
+      <td class="right">{{ r['cuotas']|int }}</td>
+      <td class="right">$ {{ r['importe']|pesos }}</td>
+      <td class="right dim">{{ r['arancel']|pesos }}</td>
+      <td class="right dim">{{ r['dto_financiero']|pesos }}</td>
+      <td class="right dim">{{ r['iva_aranc']|pesos }}</td>
+      <td class="right dim">{{ r['ib']|pesos }}</td>
+      <td class="right">$ {{ r['tot_tarjeta']|pesos }}</td>
+      <td class="right" style="font-weight:600">$ {{ r['tot_liquid']|pesos }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {{ paginator(page, pages, mes) }}
+</div>
+{% endblock %}

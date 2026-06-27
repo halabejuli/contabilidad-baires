@@ -1,0 +1,30 @@
+{% macro paginator(page, pages, mes, extra_params='') %}
+{% if pages > 1 %}
+<div class="pagination">
+  {% if page > 1 %}<a href="?page={{ page-1 }}&mes={{ mes }}{{ extra_params }}">‹</a>{% endif %}
+  {% for p in range(1, pages+1) %}
+    {% if p == page %}
+      <span class="active">{{ p }}</span>
+    {% elif p <= 3 or p >= pages-1 or (p >= page-1 and p <= page+1) %}
+      <a href="?page={{ p }}&mes={{ mes }}{{ extra_params }}">{{ p }}</a>
+    {% elif p == 4 or p == pages-2 %}
+      <span>…</span>
+    {% endif %}
+  {% endfor %}
+  {% if page < pages %}<a href="?page={{ page+1 }}&mes={{ mes }}{{ extra_params }}">›</a>{% endif %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro mes_filter(mes_actual, meses) %}
+<div class="table-toolbar">
+  <label>Mes:</label>
+  <select id="mes-filter">
+    <option value="">Todos</option>
+    {% for i in range(1, 13) %}
+    <option value="{{ i }}" {% if i == mes_actual|int %}selected{% endif %}>{{ meses[i] }}</option>
+    {% endfor %}
+  </select>
+  <span class="total-label">{{ total }} registros</span>
+</div>
+{% endmacro %}

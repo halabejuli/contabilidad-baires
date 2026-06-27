@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Cheques Librados{% endblock %}
+{% block content %}
+<h1 class="page-title">Cheques Librados</h1>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Estado</th><th>Fecha</th><th>Número</th><th class="right">Importe</th><th>Fecha Cheque</th><th>Destino</th><th>Fecha Dpto.</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{% if r['cubierto'] %}<span style="color:var(--positive)">Cubierto</span>{% else %}<span style="color:var(--gold)">Pendiente</span>{% endif %}</td>
+      <td class="dim">{{ r['fecha']|fecha }}</td>
+      <td>{{ r['numero'] }}</td>
+      <td class="right">$ {{ r['importe']|pesos }}</td>
+      <td class="dim">{{ r['fecha_cheq']|fecha }}</td>
+      <td>{{ r['destino'] }}</td>
+      <td class="dim">{{ r['fecha_dpto']|fecha }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

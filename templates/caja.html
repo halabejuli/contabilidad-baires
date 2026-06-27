@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_pagination.html" import paginator, mes_filter %}
+{% block title %}Caja{% endblock %}
+{% block content %}
+<h1 class="page-title">Caja</h1>
+<div class="table-wrap">
+  {{ mes_filter(mes, meses) }}
+  <table>
+    <thead><tr><th>Fecha</th><th>Concepto</th><th class="right">Debe</th><th class="right">Haber</th><th class="right">Saldo</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td class="dim">{{ r['fecha']|fecha }}</td>
+      <td>{{ r['concepto'] }}</td>
+      <td class="right {% if r['debe'] > 0 %}negative{% endif %}">{{ r['debe']|pesos if r['debe'] else '-' }}</td>
+      <td class="right {% if r['haber'] > 0 %}positive{% endif %}">{{ r['haber']|pesos if r['haber'] else '-' }}</td>
+      <td class="right">$ {{ r['saldo']|pesos }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {{ paginator(page, pages, mes) }}
+</div>
+{% endblock %}

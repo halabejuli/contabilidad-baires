@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_resumen.html" import resumen_blocks %}
+{% block title %}Resumen Períodos{% endblock %}
+{% block content %}
+<h1 class="page-title">Resumen por Períodos — Enero a Junio 2026</h1>
+<div class="cards" style="margin-bottom:24px">
+  <div class="card">
+    <div class="card-label">Días de venta</div>
+    <div class="card-value gold">{{ pos.get('dias_venta_periodo', 0)|int }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Promedio Diario</div>
+    <div class="card-value gold">$ {{ pos.get('promedio_diario_periodo', 0)|pesos }}</div>
+  </div>
+</div>
+{{ resumen_blocks(data) }}
+{% endblock %}

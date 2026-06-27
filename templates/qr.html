@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_pagination.html" import paginator, mes_filter %}
+{% block title %}QR / MP{% endblock %}
+{% block content %}
+<h1 class="page-title">QR / Mercado Pago</h1>
+<div class="table-wrap">
+  <div class="table-toolbar">
+    <label>Cuenta:</label>
+    <select id="cuenta-filter">
+      <option value="1" {% if cuenta == 1 %}selected{% endif %}>MP Principal</option>
+      <option value="2" {% if cuenta == 2 %}selected{% endif %}>MP 2</option>
+    </select>
+    <label>Mes:</label>
+    <select id="mes-filter">
+      <option value="">Todos</option>
+      {% for i in range(1, 13) %}
+      <option value="{{ i }}" {% if i == mes|int %}selected{% endif %}>{{ meses[i] }}</option>
+      {% endfor %}
+    </select>
+    <span class="total-label">{{ total }} registros</span>
+  </div>
+  <table>
+    <thead><tr><th>Fecha</th><th class="right">Importe</th><th class="right">Descuento</th><th class="right">Valor Acreditado</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td class="dim">{{ r['fecha']|fecha }}</td>
+      <td class="right">$ {{ r['importe']|pesos }}</td>
+      <td class="right dim">{{ r['descuento']|pesos }}</td>
+      <td class="right">$ {{ r['valor_acreditado']|pesos }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {{ paginator(page, pages, mes, '&cuenta=' ~ cuenta) }}
+</div>
+{% endblock %}

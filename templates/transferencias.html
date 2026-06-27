@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_pagination.html" import paginator, mes_filter %}
+{% block title %}Transferencias{% endblock %}
+{% block content %}
+<h1 class="page-title">Transferencias</h1>
+<div class="table-wrap">
+  {{ mes_filter(mes, meses) }}
+  <table>
+    <thead><tr><th>Fecha</th><th class="right">Crédito</th><th class="right">Débito</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td class="dim">{{ r['fecha']|fecha }}</td>
+      <td class="right {% if r['credito'] %}positive{% endif %}">{{ ('$ ' ~ r['credito']|pesos) if r['credito'] else '-' }}</td>
+      <td class="right {% if r['debito'] %}negative{% endif %}">{{ ('$ ' ~ r['debito']|pesos) if r['debito'] else '-' }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {{ paginator(page, pages, mes) }}
+</div>
+{% endblock %}

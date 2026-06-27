@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}SIRCREB{% endblock %}
+{% block content %}
+<h1 class="page-title">SIRCREB — Retenciones 2026</h1>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>#</th><th>Mes</th><th class="right">SIRCREB</th><th class="right">Percepciones</th><th class="right">Diferencia</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td class="dim">{{ r['num_mes']|int }}</td>
+      <td>{{ r['mes'] }}</td>
+      <td class="right">$ {{ r['sircreb']|pesos }}</td>
+      <td class="right">$ {{ r['percepciones']|pesos }}</td>
+      <td class="right {% if r['diferencia'] > 0 %}positive{% elif r['diferencia'] < 0 %}negative{% endif %}">$ {{ r['diferencia']|pesos }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

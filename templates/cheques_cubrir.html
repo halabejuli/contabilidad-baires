@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Cheques x Cubrir{% endblock %}
+{% block content %}
+<h1 class="page-title">Cheques por Cubrir</h1>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Fecha</th><th>Número</th><th class="right">Importe</th><th>Fecha Cheque</th><th>Destino</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td class="dim">{{ r['fecha']|fecha }}</td>
+      <td>{{ r['numero'] }}</td>
+      <td class="right">$ {{ r['importe']|pesos }}</td>
+      <td class="dim">{{ r['fecha_cheq']|fecha }}</td>
+      <td>{{ r['destino'] }}</td>
+    </tr>
+    {% endfor %}
+    {% if not rows %}
+    <tr><td colspan="5" style="text-align:center;padding:30px;color:var(--text-dim)">Sin cheques pendientes</td></tr>
+    {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
